@@ -65,6 +65,7 @@ class GeminiClient:
 
         vectors: list[list[float]] = []
         bs = self.s.embed_batch_size
+        
         for i in range(0, len(texts), bs):
             batch = texts[i : i + bs]
             wait = self.s.embed_min_interval - (time.monotonic() - self._last_embed_call)
